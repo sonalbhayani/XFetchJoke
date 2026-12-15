@@ -7,11 +7,13 @@ function App() {
   const [loader,setLoader]=useState(false);
   const [error,setError]=useState("");
   const handleClick=()=>{
-    setLoader(true);
-    const url="https://v2.jokeapi.dev/joke/Any?type=single";
+      setLoader(true);
+      setError("");
+    const url="https://official-joke-api.appspot.com/random_joke";
     axios.get(url).then((result)=>{
-      console.log(result.data)
-      setJoke(result.data.joke);
+       setJoke(
+                `${result.data.setup} ${result.data.punchline}`
+            )
      
     }).catch(
       (err)=>setError("Could not fetch a joke. Try again.")
